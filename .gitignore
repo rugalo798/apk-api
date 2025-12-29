@@ -1,0 +1,17 @@
+# Binários
+/app
+*.exe
+*.out
+
+# Go
+/vendor/
+
+# Banco local
+apks.db
+
+# IDE
+.vscode/
+.idea/
+
+# Sistema
+.DS_Store
