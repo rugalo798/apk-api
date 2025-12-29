@@ -2,24 +2,27 @@ package database
 
 import (
 	"apk-api/internal/model"
-	"log"
+	"fmt"
+	"os"
 
-	"gorm.io/driver/sqlite"
+	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 )
 
 var DB *gorm.DB
 
-func Connect() {
-	db, err := gorm.Open(sqlite.Open("apks.db"), &gorm.Config{})
+func Connect() error {
+	dsn := os.Getenv("DATABASE_URL")
+	if dsn == "" {
+		return fmt.Errorf("DATABASE_URL não definida")
+	}
 
+	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
 	if err != nil {
-		log.Fatal("Erro ao conectar com o banco")
+		return err
 	}
 
 	DB = db
 
-	if err := DB.AutoMigrate(&model.Apk{}); err != nil {
-		log.Fatal("Erro no migrate:", err);
-	}
+	return DB.AutoMigrate(&model.Apk{})
 }
